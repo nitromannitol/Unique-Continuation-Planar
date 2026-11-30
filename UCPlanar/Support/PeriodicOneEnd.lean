@@ -1,4 +1,5 @@
 import UCPlanar.Support.LiouPeriodic
+import LatticeProb.Graph.Zd
 import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
 
 /-!
@@ -68,5 +69,104 @@ theorem exists_boxSet_superset_shift_disjoint (o : V) (S F : Finset V) :
     rwa [ha]
   · intro a ha v hv h
     exact ha (hk a ⟨v, Finset.mem_union_left _ hv, h⟩)
+
+/-- A nearest-neighbor lattice step whose endpoints both lie outside a coordinate box. -/
+def exteriorStep (k : ℕ) (a b : LatticeProb.Site 2) : Prop :=
+  (LatticeProb.lattice 2).Adj a b ∧ a ∉ coordBox k ∧ b ∉ coordBox k
+
+/-- Exterior steps can be traversed in either direction. -/
+theorem exteriorStep_symm (k : ℕ) : Std.Symm (exteriorStep k) := by
+  refine ⟨?_⟩
+  intro a b h
+  exact ⟨h.1.symm, h.2.2, h.2.1⟩
+
+/-- Moving along one axis preserves an exterior bound on a different coordinate. -/
+theorem exterior_chain_add_zsmul (k : ℕ) (x : LatticeProb.Site 2)
+    (i j : Fin 2) (hij : i ≠ j) (hx : (k : ℤ) < |x j|) (n : ℤ) :
+    Relation.ReflTransGen (exteriorStep k) x (x + n • LatticeProb.unit i) := by
+  have hout (m : ℤ) : x + m • LatticeProb.unit i ∉ coordBox k := by
+    intro h
+    have hj := (mem_coordBox.mp h) j
+    have hcoord : (x + m • LatticeProb.unit i) j = x j := by
+      simp [LatticeProb.unit, Ne.symm hij]
+    rw [hcoord] at hj
+    omega
+  induction n using Int.induction_on with
+  | zero => simpa using (Relation.ReflTransGen.refl :
+      Relation.ReflTransGen (exteriorStep k) x x)
+  | succ n ih =>
+    apply ih.tail
+    refine ⟨?_, hout _, hout _⟩
+    apply LatticeProb.Graph.Zd.adj_iff.mpr
+    refine ⟨i, Or.inl ?_⟩
+    module
+  | pred n ih =>
+    apply ih.tail
+    refine ⟨?_, hout _, hout _⟩
+    apply LatticeProb.Graph.Zd.adj_iff.mpr
+    refine ⟨i, Or.inr ?_⟩
+    module
+
+/-- Any coordinate can be changed to a prescribed integer while a different exterior coordinate
+remains fixed. -/
+theorem exterior_chain_update (k : ℕ) (x : LatticeProb.Site 2) (i j : Fin 2)
+    (hij : i ≠ j) (hx : (k : ℤ) < |x j|) (t : ℤ) :
+    Relation.ReflTransGen (exteriorStep k) x (Function.update x i t) := by
+  have h := exterior_chain_add_zsmul k x i j hij hx (t - x i)
+  have heq : x + (t - x i) • LatticeProb.unit i = Function.update x i t := by
+    funext z
+    by_cases hzi : z = i
+    · subst z
+      simp [LatticeProb.unit]
+    · simp [LatticeProb.unit, hzi]
+  rwa [heq] at h
+
+/-- Every exterior lattice point can be joined to the upper-right corner of the next box. -/
+theorem exterior_chain_corner (k : ℕ) (x : LatticeProb.Site 2) (hx : x ∉ coordBox k) :
+    Relation.ReflTransGen (exteriorStep k) x (fun _ => (k : ℤ) + 1) := by
+  have hout : ∃ i : Fin 2, (k : ℤ) < |x i| := by
+    by_contra h
+    apply hx
+    rw [mem_coordBox]
+    intro i
+    by_contra hi
+    exact h ⟨i, lt_of_not_ge hi⟩
+  obtain ⟨i, hi⟩ := hout
+  fin_cases i
+  · have h₁ := exterior_chain_update k x 1 0 (by decide) hi ((k : ℤ) + 1)
+    have hcoord : (k : ℤ) < |(Function.update x 1 ((k : ℤ) + 1)) 1| := by
+      simp only [Function.update_self, abs_of_nonneg (by positivity : (0 : ℤ) ≤ (k : ℤ) + 1)]
+      omega
+    have h₂ := exterior_chain_update k (Function.update x 1 ((k : ℤ) + 1)) 0 1
+      (by decide) hcoord ((k : ℤ) + 1)
+    have hend : Function.update (Function.update x 1 ((k : ℤ) + 1)) 0 ((k : ℤ) + 1)
+        = (fun _ : Fin 2 => (k : ℤ) + 1) := by
+      funext j
+      fin_cases j <;> simp
+    rw [hend] at h₂
+    exact h₁.trans h₂
+  · have h₁ := exterior_chain_update k x 0 1 (by decide) hi ((k : ℤ) + 1)
+    have hcoord : (k : ℤ) < |(Function.update x 0 ((k : ℤ) + 1)) 0| := by
+      simp only [Function.update_self, abs_of_nonneg (by positivity : (0 : ℤ) ≤ (k : ℤ) + 1)]
+      omega
+    have h₂ := exterior_chain_update k (Function.update x 0 ((k : ℤ) + 1)) 1 0
+      (by decide) hcoord ((k : ℤ) + 1)
+    have hend : Function.update (Function.update x 0 ((k : ℤ) + 1)) 1 ((k : ℤ) + 1)
+        = (fun _ : Fin 2 => (k : ℤ) + 1) := by
+      funext j
+      fin_cases j <;> simp
+    rw [hend] at h₂
+    exact h₁.trans h₂
+
+/-- The exterior of a coordinate box is connected by signed lattice unit steps. -/
+theorem exterior_chain (k : ℕ) {x y : LatticeProb.Site 2}
+    (hx : x ∉ coordBox k) (hy : y ∉ coordBox k) :
+    Relation.ReflTransGen (exteriorStep k) x y := by
+  have hxy := exterior_chain_corner k x hx
+  have hyx := exterior_chain_corner k y hy
+  have hrev : Relation.ReflTransGen (exteriorStep k) (fun _ => (k : ℤ) + 1) y := by
+    letI : Std.Symm (exteriorStep k) := exteriorStep_symm k
+    exact Std.Symm.symm _ _ hyx
+  exact hxy.trans hrev
 
 end UCPlanar.PeriodicGraph
