@@ -72,12 +72,14 @@ These supporting results supplement the registered statements.
 | Remark after Theorem 1.3, first sentence (`ucplanar.tex:307`) | `UCPlanar.Proved.zeroCase_of_sparseShell` | The count is of the nonzero vertices of `B_{2n}` within a graph constant `R` of the sphere of radius `m`, the Lean form of the vertices counted in Step 2. Harmonicity is asked on `B_{Kn}` for a graph constant `K ≥ 2`, as in the core of the zero case. |
 | Remark after Theorem 1.3, second sentence (`ucplanar.tex:308`) | `UCPlanar.Proved.eq_zero_of_sparseShells` | Harmonic on the whole graph, with the bound for arbitrarily large `n`. |
 | Step 1 of the proof of Theorem 1.3, finiteness of the pieces after removing two edges (`ucplanar.tex:278`) | `UCPlanar.PeriodicGraph.existsUnique_infinite_component_deleteEdges` | A finite set of deleted edges leaves a unique infinite component. Paths joining vertices outside a larger finite box avoid all endpoints of deleted edges. |
+| Step 1 of the proof of Theorem 1.3, the finite side of a bridge (`ucplanar.tex:274–278`) | `UCPlanar.PeriodicGraph.exists_finite_bridge_side` | The finite side is an actual component after deleting the bridge. Its only crossing edge is the bridge and its sole exit is the outside endpoint. |
 | Step 1 of the proof of Theorem 1.3, finite pieces attached by bridges and two-edge cuts with coinciding endpoints (`ucplanar.tex:274-278`) | `UCPlanar.Proved.stepOne_cutVertex` | Every edge leaving the finite set `K` ends at one vertex `t`; the function is constant on `K`, and harmonic on `G` with `K` deleted (`UCPlanar.Support.cutGraph P.graph K t t`). |
 | Step 1 of the proof of Theorem 1.3, two-edge cuts with distinct endpoints (`ucplanar.tex:278`) | `UCPlanar.Proved.stepOne_twoExits` | Every edge leaving `K` ends at `x₁` or `x₂ ≠ x₁`, and a walk inside `K` joins the two attaching edges. The effective conductance `UCPlanar.Support.effCond` is positive, the currents at `x₁` and `x₂` are `±C_eff (f x₂ - f x₁)`, and the function is harmonic on the reduced network `UCPlanar.Support.cutGraph` with `UCPlanar.Support.cutCond`. |
 
-The proof of Theorem 1.3 works on `G` itself. The library also proves finite-deletion one-endedness
-and the electrical reductions for individual finite pieces. The simultaneous periodic reduction and
-transfer of the density bound from the reduced graph back to `G` remain open.
+The proof of Theorem 1.3 works on `G` itself. The library also proves finite-deletion one-endedness,
+the finite-side description for bridges, and the electrical reductions for individual finite pieces.
+The simultaneous periodic reduction and transfer of the density bound from the reduced graph back
+to `G` remain open.
 
 ## Cited inputs
 

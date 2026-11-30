@@ -7,7 +7,7 @@ import UCPlanar.Frozen.Unconditional.PeriodicLowerBound
 import UCPlanar.Proved.MoserEstimate
 import UCPlanar.Proved.ZeroRemark
 import UCPlanar.Proved.StepOne
-import UCPlanar.Support.PeriodicEdgeDeletion
+import UCPlanar.Support.PeriodicBridge
 
 /-!
 # Axioms audit
@@ -44,6 +44,8 @@ This file is not imported by the library root; the report runs when it is built 
 #print axioms UCPlanar.Proved.stepOne_twoExits
 #print axioms UCPlanar.PeriodicGraph.exists_boxSet_complement_reachable
 #print axioms UCPlanar.PeriodicGraph.existsUnique_infinite_component_deleteEdges
+#print axioms UCPlanar.PeriodicGraph.bridge_deleteEdges_components
+#print axioms UCPlanar.PeriodicGraph.exists_finite_bridge_side
 
 #print axioms UCPlanar.Frozen.liouville_of_periodic
 #print axioms UCPlanar.Frozen.uniformlyBounded_unconditional

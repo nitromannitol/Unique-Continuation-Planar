@@ -72,7 +72,15 @@ theorem exists_finite_bridge_side {V : Type*} (P : PeriodicGraph V) {a b : V}
     intro i t hfin hneit heq
     let K := hfin.toFinset
     have hK : (K : Set V) = (H.connectedComponentMk i).supp := hfin.coe_toFinset
-    refine ⟨K, hK, ?_, ?_, ?_, ?_⟩
+    have hcross : ∀ x ∈ K, ∀ y, P.graph.Adj x y → y ∉ K → s(x, y) = s(a, b) := by
+      intro x hx y hxy hy
+      have hx' : x ∈ (H.connectedComponentMk i).supp := hK ▸ hx
+      have hy' : y ∉ (H.connectedComponentMk i).supp :=
+        fun hy' => hy (hfin.mem_toFinset.mpr hy')
+      by_contra he
+      have hxy' : H.Adj x y := SimpleGraph.deleteEdges_adj.mpr ⟨hxy, by simpa using he⟩
+      exact hy' ((SimpleGraph.ConnectedComponent.mem_supp_congr_adj _ hxy').mp hx')
+    refine ⟨K, hK, ?_, ?_, hcross, ?_⟩
     · change i ∈ (K : Set V)
       rw [hK]
       rfl
@@ -81,19 +89,7 @@ theorem exists_finite_bridge_side {V : Type*} (P : PeriodicGraph V) {a b : V}
       exact hneit ((SimpleGraph.ConnectedComponent.mem_supp_iff _ _).mp ht').symm
     · intro x hx y hxy hy
       have hx' : x ∈ (H.connectedComponentMk i).supp := hK ▸ hx
-      have hy' : y ∉ (H.connectedComponentMk i).supp :=
-        fun hy' => hy (hfin.mem_toFinset.mpr hy')
-      by_contra he
-      have hxy' : H.Adj x y := SimpleGraph.deleteEdges_adj.mpr ⟨hxy, by simpa using he⟩
-      exact hy' ((SimpleGraph.ConnectedComponent.mem_supp_congr_adj _ hxy').mp hx')
-    · intro x hx y hxy hy
-      have hx' : x ∈ (H.connectedComponentMk i).supp := hK ▸ hx
-      have he : s(x, y) = s(a, b) := by
-        by_contra he
-        have hxy' : H.Adj x y := SimpleGraph.deleteEdges_adj.mpr ⟨hxy, by simpa using he⟩
-        have hy' := (SimpleGraph.ConnectedComponent.mem_supp_congr_adj _ hxy').mp hx'
-        exact hy (hfin.mem_toFinset.mpr hy')
-      have he' : s(x, y) = s(i, t) := he.trans heq.symm
+      have he' : s(x, y) = s(i, t) := (hcross x hx y hxy hy).trans heq.symm
       rcases Sym2.eq_iff.mp he' with ⟨rfl, rfl⟩ | ⟨hxt, _⟩
       · rfl
       · subst x

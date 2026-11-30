@@ -94,7 +94,9 @@ negative of `LatticeProb.Network.netLaplacian`; the two have the same harmonic f
 Here `Q_N` is the square `{max(|x|, |y|) ≤ N}` of the plane. The library proves the one-endedness
 used in Step 1 of the proof of Theorem 1.3. After removing any finite set of edges, the periodic
 graph has exactly one infinite connected component
-(`UCPlanar.PeriodicGraph.existsUnique_infinite_component_deleteEdges`). A harmonic function is
+(`UCPlanar.PeriodicGraph.existsUnique_infinite_component_deleteEdges`). Deleting a bridge leaves
+two components, one of which is finite and attaches at the other endpoint of the bridge
+(`UCPlanar.PeriodicGraph.exists_finite_bridge_side`). A harmonic function is
 constant on a finite piece attached at one vertex (`UCPlanar.Proved.stepOne_cutVertex`). A finite
 piece with two exits can be replaced by one edge carrying its effective conductance
 (`UCPlanar.Proved.stepOne_twoExits`).
@@ -138,8 +140,9 @@ reason; `diff -u paper/ucplanar-arxiv.tex paper/ucplanar.tex` consists of exactl
 - **Constants.** In every statement, each real constant is chosen before the radii, the functions
   and the densities, so it is a genuine constant; `tools/check_constants.py` checks this.
 - **Step 1 of Theorem 1.3.** The Lean proof of Theorem 1.3 works on `G` itself. One-endedness and
-  the electrical reductions for individual finite pieces are proved separately. The periodic
-  reduction of the graph and transfer of the density bound remain unformalized.
+  the electrical reductions for individual finite pieces are proved separately, along with the
+  description of the finite side of a bridge. The periodic reduction of the graph and transfer of
+  the density bound remain open.
 - **Remark 3.1** asks for harmonicity on `B_{Kn}` for a graph constant `K ≥ 2` in place of
   `B_{2n}`; [`UCPlanar/Proved/ZeroRemark.lean`](UCPlanar/Proved/ZeroRemark.lean) gives the reason.
   For a function harmonic on all of `G` this is no restriction.
