@@ -38,7 +38,7 @@ def UCPlanar.External.EdgeSplitting {V : Type*} {G : SimpleGraph V}
 * **Lean name** `UCPlanar.External.Unicoherence`
 * **File** `UCPlanar/External/Unicoherence.lean`
 * **Cited at** ucplanar.tex:285-309 (Step 3 of section 3, the face walks along the frontier of a face)
-* **Proved here** by `UCPlanar.Support.unicoherence_holds` in `UCPlanar/Proved/Unicoherence.lean` (for periodic plane graphs)
+* **Proved here** by `UCPlanar.Support.unicoherence_of_connected_graph` in `UCPlanar/Proved/Unicoherence.lean`
 
 ```lean
 /-- Unicoherence of the sphere, in the form the face walks use.  The sphere is unicoherent, so

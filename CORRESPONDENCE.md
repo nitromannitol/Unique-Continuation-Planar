@@ -50,7 +50,7 @@ The unconditional forms are in `UCPlanar.Proved` and registered in
 | `X-007` | `UCPlanar.External.MoserEstimate` | ucplanar.tex:441-446 (the discrete Moser estimate cited in the proof of lemma:poly-approx) | FROZEN (proved by `UCPlanar.Proved.moserEstimate`) |
 | `N-007` | `UCPlanar.Frozen.polynomialApproximation` | `ucplanar.tex:427-434`, `lemma:poly-approx` | PROVED |
 | `X-002` | `UCPlanar.External.EdgeSplitting` | ucplanar.tex:285-309 (Step 3 of section 3, the boundary cycle of the filled cluster) | FROZEN (proved by `UCPlanar.Support.edgeSplitting_holds`) |
-| `X-003` | `UCPlanar.External.Unicoherence` | ucplanar.tex:285-309 (Step 3 of section 3, the face walks along the frontier of a face) | FROZEN (proved by `UCPlanar.Support.unicoherence_holds` for periodic plane graphs) |
+| `X-003` | `UCPlanar.External.Unicoherence` | ucplanar.tex:285-309 (Step 3 of section 3, the face walks along the frontier of a face) | FROZEN (proved by `UCPlanar.Support.unicoherence_of_connected_graph`) |
 | `N-006` | `UCPlanar.Frozen.threeBall` | `ucplanar.tex:457-469`, `prop:three-ball` | PROVED |
 | `N-008` | `UCPlanar.Frozen.periodicLowerBound` | `ucplanar.tex:411-422`, `theorem:lower-bound` | PROVED |
 | `N-001` | `UCPlanar.Frozen.liouville` | ucplanar.tex:161-167 (theorem:liouville) | PROVED |
@@ -80,7 +80,8 @@ graph to `G` and the graph-theoretic facts that locate the pieces are not formal
 ## Cited inputs
 
 The three cited inputs below are proved by `UCPlanar.Support.edgeSplitting_holds`,
-`UCPlanar.Support.unicoherence_holds`, and `UCPlanar.Proved.moserEstimate`, respectively.
+`UCPlanar.Support.unicoherence_of_connected_graph`, and `UCPlanar.Proved.moserEstimate`,
+respectively. The unicoherence theorem applies to any connected plane drawing.
 The older nodes carry them as hypotheses; unconditional nodes apply these proofs.
 
 | nodes | input | source scope at the use site |

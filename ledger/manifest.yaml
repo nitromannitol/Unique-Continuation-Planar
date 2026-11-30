@@ -93,9 +93,8 @@ nodes:
     file: UCPlanar/External/Unicoherence.lean
     export: UCPlanar.External.Unicoherence
     state: FROZEN
-    proved_by: UCPlanar.Support.unicoherence_holds
+    proved_by: UCPlanar.Support.unicoherence_of_connected_graph
     proof_file: UCPlanar/Proved/Unicoherence.lean
-    proof_scope: periodic plane graphs
     frozen_sha256: 005ea9d2a22424e69b3891a7b6eebdad1a50af7f6dac6e624b83a4ee9dbe4851
     provider: UCPlanar.External.Unicoherence
     approved: "2026-09-15"

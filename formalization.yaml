@@ -91,7 +91,7 @@ status:
       source: Delmotte 1999, Proposition 5.3
     - statement: Janiszewski theorem, proved as UCPlanar.Support.edgeSplitting_holds
       source: Newman, Elements of the Topology of Plane Sets of Points, Chapter V, Theorem 9.3
-    - statement: Unicoherence for periodic plane graphs, proved as UCPlanar.Support.unicoherence_holds
+    - statement: Unicoherence for connected plane drawings, proved as UCPlanar.Support.unicoherence_of_connected_graph
       source: Newman, Elements of the Topology of Plane Sets of Points, Chapter VI, unicoherence of the sphere
   - declaration: UCPlanar.Proved.uniformlyBounded
     file: UCPlanar/Proved/Main.lean
@@ -104,7 +104,7 @@ status:
     literature_dependencies:
     - statement: Janiszewski theorem, proved as UCPlanar.Support.edgeSplitting_holds
       source: Newman, Elements of the Topology of Plane Sets of Points, Chapter V, Theorem 9.3
-    - statement: Unicoherence for periodic plane graphs, proved as UCPlanar.Support.unicoherence_holds
+    - statement: Unicoherence for connected plane drawings, proved as UCPlanar.Support.unicoherence_of_connected_graph
       source: Newman, Elements of the Topology of Plane Sets of Points, Chapter VI, unicoherence of the sphere
   - declaration: UCPlanar.Proved.zeroCase
     file: UCPlanar/Proved/Main.lean
@@ -117,7 +117,7 @@ status:
     literature_dependencies:
     - statement: Janiszewski theorem, proved as UCPlanar.Support.edgeSplitting_holds
       source: Newman, Elements of the Topology of Plane Sets of Points, Chapter V, Theorem 9.3
-    - statement: Unicoherence for periodic plane graphs, proved as UCPlanar.Support.unicoherence_holds
+    - statement: Unicoherence for connected plane drawings, proved as UCPlanar.Support.unicoherence_of_connected_graph
       source: Newman, Elements of the Topology of Plane Sets of Points, Chapter VI, unicoherence of the sphere
   - declaration: UCPlanar.counterexample
     file: UCPlanar/MainTheorems.lean
@@ -141,7 +141,7 @@ status:
       source: Delmotte 1999, Proposition 5.3
     - statement: Janiszewski theorem, proved as UCPlanar.Support.edgeSplitting_holds
       source: Newman, Elements of the Topology of Plane Sets of Points, Chapter V, Theorem 9.3
-    - statement: Unicoherence for periodic plane graphs, proved as UCPlanar.Support.unicoherence_holds
+    - statement: Unicoherence for connected plane drawings, proved as UCPlanar.Support.unicoherence_of_connected_graph
       source: Newman, Elements of the Topology of Plane Sets of Points, Chapter VI, unicoherence of the sphere
   - declaration: UCPlanarAudit.uniformlyBounded_unconditional
     file: UCPlanarAudit/UniformlyBoundedUnconditional/Solution.lean
@@ -154,7 +154,7 @@ status:
     literature_dependencies:
     - statement: Janiszewski theorem, proved as UCPlanar.Support.edgeSplitting_holds
       source: Newman, Elements of the Topology of Plane Sets of Points, Chapter V, Theorem 9.3
-    - statement: Unicoherence for periodic plane graphs, proved as UCPlanar.Support.unicoherence_holds
+    - statement: Unicoherence for connected plane drawings, proved as UCPlanar.Support.unicoherence_of_connected_graph
       source: Newman, Elements of the Topology of Plane Sets of Points, Chapter VI, unicoherence of the sphere
   - declaration: UCPlanarAudit.zeroCase_unconditional
     file: UCPlanarAudit/ZeroCaseUnconditional/Solution.lean
@@ -167,7 +167,7 @@ status:
     literature_dependencies:
     - statement: Janiszewski theorem, proved as UCPlanar.Support.edgeSplitting_holds
       source: Newman, Elements of the Topology of Plane Sets of Points, Chapter V, Theorem 9.3
-    - statement: Unicoherence for periodic plane graphs, proved as UCPlanar.Support.unicoherence_holds
+    - statement: Unicoherence for connected plane drawings, proved as UCPlanar.Support.unicoherence_of_connected_graph
       source: Newman, Elements of the Topology of Plane Sets of Points, Chapter VI, unicoherence of the sphere
   - declaration: UCPlanarAudit.counterexample_unconditional
     file: UCPlanarAudit/CounterexampleUnconditional/Solution.lean
@@ -272,7 +272,7 @@ alignment:
     lean: UCPlanar.External.*
     module: UCPlanar.External
     status: proved
-    note: Proved by UCPlanar.Support.edgeSplitting_holds, UCPlanar.Support.unicoherence_holds and UCPlanar.Proved.moserEstimate.
+    note: Proved by UCPlanar.Support.edgeSplitting_holds, UCPlanar.Support.unicoherence_of_connected_graph and UCPlanar.Proved.moserEstimate.
 
 acknowledgements: >-
   The paper is joint work with William Cooperman and Shirshendu Ganguly.

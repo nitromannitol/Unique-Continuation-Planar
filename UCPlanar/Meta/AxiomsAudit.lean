@@ -28,6 +28,7 @@ This file is not imported by the library root; the report runs when it is built 
 #print axioms UCPlanar.counterexample
 
 #print axioms UCPlanar.Support.edgeSplitting_holds
+#print axioms UCPlanar.Support.unicoherence_of_connected_graph
 #print axioms UCPlanar.Support.unicoherence_holds
 #print axioms UCPlanar.Proved.moserEstimate
 #print axioms UCPlanar.Proved.liouville_of_periodic
