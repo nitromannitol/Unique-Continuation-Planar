@@ -169,4 +169,120 @@ theorem exterior_chain (k : ℕ) {x y : LatticeProb.Site 2}
     exact Std.Symm.symm _ _ hyx
   exact hxy.trans hrev
 
+/-- A translated walk avoiding a forbidden set gives a walk in its induced complement. -/
+theorem reachable_shift_walk (F : Finset V) {u v : V} (p : P.graph.Walk u v)
+    (a : LatticeProb.Site 2) (hu : P.shift a u ∉ F) (hv : P.shift a v ∉ F)
+    (h : ∀ w ∈ p.support, P.shift a w ∉ F) :
+    (P.graph.induce {w | w ∉ F}).Reachable ⟨P.shift a u, hu⟩ ⟨P.shift a v, hv⟩ := by
+  let f : P.graph →g P.graph := ⟨P.shift a, fun h => (P.shift_adj a _ _).mpr h⟩
+  let q := p.map f
+  have hq : ∀ w ∈ q.support, w ∈ {w | w ∉ F} := by
+    intro w hw
+    change w ∉ F
+    simp only [q, SimpleGraph.Walk.support_map] at hw
+    obtain ⟨z, hz, rfl⟩ := List.mem_map.mp hw
+    exact h z hz
+  exact ⟨q.induce _ hq⟩
+
+/-- Exterior lattice chains lift through translated generator walks that avoid the forbidden set. -/
+theorem reachable_shift_of_exterior_chain (F : Finset V) (o : V) (k : ℕ)
+    (p : ∀ i : Fin 2, P.graph.Walk o (P.shift (LatticeProb.unit i) o))
+    (havoid : ∀ a ∉ coordBox k, ∀ i w, w ∈ (p i).support → P.shift a w ∉ F)
+    (a b : LatticeProb.Site 2) (ha : a ∉ coordBox k) (hb : b ∉ coordBox k) :
+    ∃ (ha' : P.shift a o ∉ F) (hb' : P.shift b o ∉ F),
+      (P.graph.induce {w | w ∉ F}).Reachable ⟨P.shift a o, ha'⟩ ⟨P.shift b o, hb'⟩ := by
+  have hanchor (c : LatticeProb.Site 2) (hc : c ∉ coordBox k) : P.shift c o ∉ F :=
+    havoid c hc 0 o (p 0).start_mem_support
+  let anchor (c : LatticeProb.Site 2) (hc : c ∉ coordBox k) : ({w : V | w ∉ F} : Set V) :=
+    ⟨P.shift c o, hanchor c hc⟩
+  have hgen (c : LatticeProb.Site 2) (hc : c ∉ coordBox k) (i : Fin 2)
+      (hd : c + LatticeProb.unit i ∉ coordBox k) :
+      (P.graph.induce {w | w ∉ F}).Reachable (anchor c hc)
+        (anchor (c + LatticeProb.unit i) hd) := by
+    have hend : P.shift c (P.shift (LatticeProb.unit i) o) ∉ F := by
+      rw [← P.shift_add]
+      exact hanchor _ hd
+    have h := P.reachable_shift_walk F (p i) c (hanchor c hc) hend
+      (fun w hw => havoid c hc i w hw)
+    have heq : (⟨P.shift c (P.shift (LatticeProb.unit i) o), hend⟩ : ({w : V | w ∉ F} : Set V)) =
+        anchor (c + LatticeProb.unit i) hd := by
+      apply Subtype.ext
+      exact (P.shift_add c (LatticeProb.unit i) o).symm
+    rw [heq] at h
+    exact h
+  have hstep {c d : LatticeProb.Site 2} (h : exteriorStep k c d) :
+      (P.graph.induce {w | w ∉ F}).Reachable (anchor c h.2.1) (anchor d h.2.2) := by
+    obtain ⟨i, hi | hi⟩ := LatticeProb.Graph.Zd.adj_iff.mp h.1
+    · have hd : c + LatticeProb.unit i ∉ coordBox k := by simpa [hi] using h.2.2
+      have hp := hgen c h.2.1 i hd
+      simpa only [hi] using hp
+    · have hc : d + LatticeProb.unit i ∉ coordBox k := by
+        have heq : d + LatticeProb.unit i = c := by rw [hi]; abel
+        simpa only [heq] using h.2.1
+      have hp := (hgen d h.2.2 i hc).symm
+      have heq : d + LatticeProb.unit i = c := by rw [hi]; abel
+      simpa only [heq] using hp
+  have hlift : ∀ {c d : LatticeProb.Site 2}, Relation.ReflTransGen (exteriorStep k) c d →
+      ∀ (hc : c ∉ coordBox k) (hd : d ∉ coordBox k),
+        (P.graph.induce {w | w ∉ F}).Reachable (anchor c hc) (anchor d hd) := by
+    intro c d h
+    induction h with
+    | refl =>
+      intro hc hd
+      exact SimpleGraph.Reachable.refl _
+    | tail h hs ih =>
+      intro hc hd
+      exact (ih hc hs.2.1).trans (hstep hs)
+  exact ⟨hanchor a ha, hanchor b hb, hlift (exterior_chain k ha hb) ha hb⟩
+
+/-- Outside a finite vertex box, all vertices are connected while avoiding the forbidden set. -/
+theorem exists_boxSet_complement_reachable (F : Finset V) :
+    ∃ B : Finset V, F ⊆ B ∧ ∀ x ∉ B, ∀ y ∉ B,
+      ∃ (hx : x ∉ F) (hy : y ∉ F),
+        (P.graph.induce {w | w ∉ F}).Reachable ⟨x, hx⟩ ⟨y, hy⟩ := by
+  obtain ⟨o⟩ := P.connected.nonempty
+  let p (i : Fin 2) : P.graph.Walk o (P.shift (LatticeProb.unit i) o) :=
+    (P.connected.preconnected o (P.shift (LatticeProb.unit i) o)).some
+  let r (v : V) : P.graph.Walk o v := (P.connected.preconnected o v).some
+  let S : Finset V := insert o ((Finset.univ.biUnion fun i : Fin 2 => (p i).support.toFinset) ∪
+    (P.baseReps o).biUnion fun v => (r v).support.toFinset)
+  obtain ⟨k, hFB, havoid⟩ := P.exists_boxSet_superset_shift_disjoint o S F
+  have hanchor (a : LatticeProb.Site 2) (ha : a ∉ coordBox k) : P.shift a o ∉ F :=
+    havoid a ha o (Finset.mem_insert_self _ _)
+  have hgen (a : LatticeProb.Site 2) (ha : a ∉ coordBox k) (i : Fin 2) (w : V)
+      (hw : w ∈ (p i).support) : P.shift a w ∉ F := by
+    apply havoid a ha w
+    apply Finset.mem_insert_of_mem
+    apply Finset.mem_union_left
+    exact Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ i, List.mem_toFinset.mpr hw⟩
+  have hrep (a : LatticeProb.Site 2) (ha : a ∉ coordBox k) (v : V)
+      (hv : v ∈ P.baseReps o) (w : V) (hw : w ∈ (r v).support) : P.shift a w ∉ F := by
+    apply havoid a ha w
+    apply Finset.mem_insert_of_mem
+    apply Finset.mem_union_right
+    exact Finset.mem_biUnion.mpr ⟨v, hv, List.mem_toFinset.mpr hw⟩
+  refine ⟨P.boxSet o k, hFB, ?_⟩
+  intro x hx y hy
+  have hxF : x ∉ F := fun h => hx (hFB h)
+  have hyF : y ∉ F := fun h => hy (hFB h)
+  obtain ⟨u, hu, a, hau⟩ := P.covers_baseReps o x
+  obtain ⟨v, hv, b, hbv⟩ := P.covers_baseReps o y
+  have ha : a ∉ coordBox k := by
+    intro h
+    exact hx (P.mem_boxSet.mpr ⟨u, hu, a, h, hau⟩)
+  have hb : b ∉ coordBox k := by
+    intro h
+    exact hy (P.mem_boxSet.mpr ⟨v, hv, b, h, hbv⟩)
+  have hauF : P.shift a u ∉ F := by rwa [hau]
+  have hbvF : P.shift b v ∉ F := by rwa [hbv]
+  have hleft := P.reachable_shift_walk F (r u) a (hanchor a ha) hauF (hrep a ha u hu)
+  have hright := P.reachable_shift_walk F (r v) b (hanchor b hb) hbvF (hrep b hb v hv)
+  obtain ⟨_, _, hmid⟩ := P.reachable_shift_of_exterior_chain F o k p hgen a b ha hb
+  refine ⟨hxF, hyF, ?_⟩
+  have hx_eq : (⟨P.shift a u, hauF⟩ : ({w : V | w ∉ F} : Set V)) = ⟨x, hxF⟩ := Subtype.ext hau
+  have hy_eq : (⟨P.shift b v, hbvF⟩ : ({w : V | w ∉ F} : Set V)) = ⟨y, hyF⟩ := Subtype.ext hbv
+  rw [hx_eq] at hleft
+  rw [hy_eq] at hright
+  exact hleft.symm.trans (hmid.trans hright)
+
 end UCPlanar.PeriodicGraph
