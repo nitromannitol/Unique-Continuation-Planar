@@ -22,9 +22,9 @@ Their proofs are supplied to the registered unconditional statements.
 | Lean toolchain | `leanprover/lean4:v4.32.0` |
 | Mathlib revision | `81a5d257c8e410db227a6665ed08f64fea08e997` |
 | Paper (`paper/ucplanar.tex`) SHA-256 | `0a97204bffb598a59580eb3fc8537af56ab4eb79f76900086cdadc9b6b00b311` |
-| Build | succeeded, 9027 jobs |
+| Build | succeeded, 9032 jobs |
 | Build warnings | 0 |
-| Generated | 2026-11-19 |
+| Generated | 2026-11-29 |
 
 ## Reproducing it
 
@@ -57,7 +57,7 @@ nowhere below.
 | 5 | `X-007` | `UCPlanar.External.MoserEstimate` | `FROZEN` | lines 441-446 | proved by `UCPlanar.Proved.moserEstimate` |
 | 6 | `N-007` | `UCPlanar.Frozen.polynomialApproximation` | `PROVED` | `lemma:poly-approx` | classical only |
 | 7 | `X-002` | `UCPlanar.External.EdgeSplitting` | `FROZEN` | lines 285-309 | proved by `UCPlanar.Support.edgeSplitting_holds` |
-| 8 | `X-003` | `UCPlanar.External.Unicoherence` | `FROZEN` | lines 285-309 | proved for periodic plane graphs by `UCPlanar.Support.unicoherence_holds` |
+| 8 | `X-003` | `UCPlanar.External.Unicoherence` | `FROZEN` | lines 285-309 | proved by `UCPlanar.Support.unicoherence_of_connected_graph` |
 | 9 | `N-006` | `UCPlanar.Frozen.threeBall` | `PROVED` | `prop:three-ball` | classical only |
 | 10 | `N-008` | `UCPlanar.Frozen.periodicLowerBound` | `PROVED` | `theorem:lower-bound` | classical only |
 | 11 | `N-001` | `UCPlanar.Frozen.liouville` | `PROVED` | `theorem:liouville` | classical only |
