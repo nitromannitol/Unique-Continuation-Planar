@@ -65,7 +65,7 @@ The unconditional forms are in `UCPlanar.Proved` and registered in
 
 ## The remark after Theorem 1.3 and Step 1 of its proof
 
-These results are proved in `UCPlanar.Proved` and are not registered frozen nodes.
+These supporting results supplement the registered statements.
 
 | Source | Lean declaration | Note |
 |---|---|---|
@@ -75,8 +75,9 @@ These results are proved in `UCPlanar.Proved` and are not registered frozen node
 | Step 1 of the proof of Theorem 1.3, finite pieces attached by bridges and two-edge cuts with coinciding endpoints (`ucplanar.tex:274-278`) | `UCPlanar.Proved.stepOne_cutVertex` | Every edge leaving the finite set `K` ends at one vertex `t`; the function is constant on `K`, and harmonic on `G` with `K` deleted (`UCPlanar.Support.cutGraph P.graph K t t`). |
 | Step 1 of the proof of Theorem 1.3, two-edge cuts with distinct endpoints (`ucplanar.tex:278`) | `UCPlanar.Proved.stepOne_twoExits` | Every edge leaving `K` ends at `x₁` or `x₂ ≠ x₁`, and a walk inside `K` joins the two attaching edges. The effective conductance `UCPlanar.Support.effCond` is positive, the currents at `x₁` and `x₂` are `±C_eff (f x₂ - f x₁)`, and the function is harmonic on the reduced network `UCPlanar.Support.cutGraph` with `UCPlanar.Support.cutCond`. |
 
-The proof of Theorem 1.3 does not use the reduced graph, so the passage back from the reduced
-graph to `G` and the graph-theoretic facts that locate the pieces are not formalized.
+The proof of Theorem 1.3 works on `G` itself. The library also proves finite-deletion one-endedness
+and the electrical reductions for individual finite pieces. The simultaneous periodic reduction and
+transfer of the density bound from the reduced graph back to `G` remain open.
 
 ## Cited inputs
 

@@ -206,13 +206,12 @@ fidelity:
   divergences: >-
     The Lean statements transcribe paper/ucplanar.tex, which is
     arXiv:2309.13728v2 with the corrections listed in
-    paper/CHANGES_FROM_ARXIV.md.  The proof of Theorem 1.3 does not pass
-    through the reduced graph of Step 1, the statement being proved directly
-    for the periodic plane graph with the surrounding cycles supplied by the
-    plane inputs. The finite-deletion one-endedness and the electrical
-    reductions of Step 1 are proved separately. The remark after Theorem 1.3
-    asks for harmonicity on B_{Kn} for a graph
-    constant K instead of B_{2n}.
+    paper/CHANGES_FROM_ARXIV.md. Lean proves Theorem 1.3 directly on the
+    periodic plane graph using surrounding cycles from the plane inputs.
+    The proof of finite-deletion one-endedness and the local electrical
+    reductions give parts of Step 1. The simultaneous periodic reduction
+    and transfer of the density bound remain open. The remark after Theorem
+    1.3 uses harmonicity on B_{Kn} for a graph constant K.
     Theorem 1.1 makes the density limit explicit, as a real number d with
     1 - epsilon <= d.  The three cited results are proved, and their statements and witnesses are
     recorded in ASSUMPTIONS.md.
