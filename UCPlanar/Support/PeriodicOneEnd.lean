@@ -3,11 +3,12 @@ import LatticeProb.Graph.Zd
 import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
 
 /-!
-# Finite obstructions to periodic translations
+# Exterior connectivity of periodic graphs
 
 A finite collection of vertices can meet a finite forbidden set under only finitely many
-lattice translations. Consequently all sufficiently remote translations of a finite walk
-avoid the forbidden set.
+lattice translations. Unit steps outside a coordinate box lift to walks avoiding the
+forbidden set, and translated representative walks join every sufficiently remote vertex
+to those walks.
 -/
 
 open scoped Classical
@@ -41,19 +42,6 @@ theorem exists_coordBox_of_shifts_meeting (S F : Finset V) :
     Finset.univ.sup fun i : Fin 2 => (a i).natAbs) haT
   rw [Int.abs_eq_natAbs]
   exact_mod_cast hi.trans hT
-
-/-- Beyond a common coordinate box, every translate of `S` avoids `F`. -/
-theorem exists_coordBox_shift_disjoint (S F : Finset V) :
-    ∃ k : ℕ, ∀ a ∉ coordBox k, ∀ v ∈ S, P.shift a v ∉ F := by
-  obtain ⟨k, hk⟩ := P.exists_coordBox_of_shifts_meeting S F
-  exact ⟨k, fun a ha v hv h => ha (hk a ⟨v, hv, h⟩)⟩
-
-/-- A translate of a finite walk avoids a finite forbidden set outside a sufficiently large box. -/
-theorem exists_coordBox_shift_walk_avoids (F : Finset V) {u v : V}
-    (p : P.graph.Walk u v) :
-    ∃ k : ℕ, ∀ a ∉ coordBox k, ∀ w ∈ p.support, P.shift a w ∉ F := by
-  obtain ⟨k, hk⟩ := P.exists_coordBox_shift_disjoint p.support.toFinset F
-  exact ⟨k, fun a ha w hw => hk a ha w (List.mem_toFinset.mpr hw)⟩
 
 /-- A vertex box containing `F` can be chosen so that translations outside its
 coordinate box carry every vertex in `S` away from `F`. -/
@@ -216,11 +204,9 @@ theorem reachable_shift_of_exterior_chain (F : Finset V) (o : V) (k : ℕ)
     · have hd : c + LatticeProb.unit i ∉ coordBox k := by simpa [hi] using h.2.2
       have hp := hgen c h.2.1 i hd
       simpa only [hi] using hp
-    · have hc : d + LatticeProb.unit i ∉ coordBox k := by
-        have heq : d + LatticeProb.unit i = c := by rw [hi]; abel
-        simpa only [heq] using h.2.1
+    · have heq : d + LatticeProb.unit i = c := by rw [hi]; abel
+      have hc : d + LatticeProb.unit i ∉ coordBox k := by simpa only [heq] using h.2.1
       have hp := (hgen d h.2.2 i hc).symm
-      have heq : d + LatticeProb.unit i = c := by rw [hi]; abel
       simpa only [heq] using hp
   have hlift : ∀ {c d : LatticeProb.Site 2}, Relation.ReflTransGen (exteriorStep k) c d →
       ∀ (hc : c ∉ coordBox k) (hd : d ∉ coordBox k),

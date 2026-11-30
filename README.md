@@ -91,10 +91,13 @@ negative of `LatticeProb.Network.netLaplacian`; the two have the same harmonic f
 | Lemma A.2 | `UCPlanar.Proved.polynomialApproximation` | A harmonic function on `Q_{3R}` is approximated on each lattice orbit by a polynomial of low degree. |
 | Proposition A.3 | `UCPlanar.Proved.threeBall` | The three-ball bound `\|f\| ≤ C √M + C exp(−c₀ N) M` on `Q_{2N}`. |
 
-Here `Q_N` is the square `{max(|x|, |y|) ≤ N}` of the plane. Step 1 of the proof of Theorem 1.3
-rests on two facts, which are proved as well. A harmonic function is constant on a finite piece
-attached at one vertex (`UCPlanar.Proved.stepOne_cutVertex`). A finite piece with two exits can be
-replaced by one edge carrying its effective conductance (`UCPlanar.Proved.stepOne_twoExits`).
+Here `Q_N` is the square `{max(|x|, |y|) ≤ N}` of the plane. The library proves the one-endedness
+used in Step 1 of the proof of Theorem 1.3. After removing any finite set of edges, the periodic
+graph has exactly one infinite connected component
+(`UCPlanar.PeriodicGraph.existsUnique_infinite_component_deleteEdges`). A harmonic function is
+constant on a finite piece attached at one vertex (`UCPlanar.Proved.stepOne_cutVertex`). A finite
+piece with two exits can be replaced by one edge carrying its effective conductance
+(`UCPlanar.Proved.stepOne_twoExits`).
 
 The proofs use three results from other works: Janiszewski's theorem and the unicoherence of the
 sphere, two facts of plane topology, and a discrete Moser estimate (Delmotte 1999, Proposition
@@ -134,8 +137,9 @@ reason; `diff -u paper/ucplanar-arxiv.tex paper/ucplanar.tex` consists of exactl
   constants depend on `Θ` but not on `λ`. Theorem 1.3 holds for any positive conductances.
 - **Constants.** In every statement, each real constant is chosen before the radii, the functions
   and the densities, so it is a genuine constant; `tools/check_constants.py` checks this.
-- **Step 1 of Theorem 1.3.** The Lean proof of Theorem 1.3 works on `G` itself, without the reduced
-  graph of Step 1, so the facts used only to locate the pieces of Step 1 are not formalized.
+- **Step 1 of Theorem 1.3.** The Lean proof of Theorem 1.3 works on `G` itself. One-endedness and
+  the electrical reductions for individual finite pieces are proved separately. The periodic
+  reduction of the graph and transfer of the density bound remain unformalized.
 - **Remark 3.1** asks for harmonicity on `B_{Kn}` for a graph constant `K ≥ 2` in place of
   `B_{2n}`; [`UCPlanar/Proved/ZeroRemark.lean`](UCPlanar/Proved/ZeroRemark.lean) gives the reason.
   For a function harmonic on all of `G` this is no restriction.

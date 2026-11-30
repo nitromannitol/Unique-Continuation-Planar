@@ -109,6 +109,7 @@ import UCPlanar.Support.ZeroCycle
 import UCPlanar.Support.ZeroAssemble
 import UCPlanar.Support.ZeroRemark
 import UCPlanar.Support.StepOne
+import UCPlanar.Support.PeriodicEdgeDeletion
 import UCPlanar.Support.BandSign
 import UCPlanar.Support.BandCoarse
 import UCPlanar.Support.Poly.Basic
