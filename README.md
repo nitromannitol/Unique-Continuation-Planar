@@ -101,12 +101,6 @@ constant on a finite piece attached at one vertex (`UCPlanar.Proved.stepOne_cutV
 piece with two exits can be replaced by one edge carrying its effective conductance
 (`UCPlanar.Proved.stepOne_twoExits`).
 
-The proofs use three results from other works: Janiszewski's theorem and the unicoherence of the
-sphere, two facts of plane topology, and a discrete Moser estimate (Delmotte 1999, Proposition
-5.3). All three are proved in Lean, in the form the paper uses. So are the classical Liouville
-theorem for periodic conductances and the discrete Remez inequality (Buhovsky, Logunov,
-Malinnikova and Sodin, Corollary 2.2).
-
 ## Corrections
 
 The Lean statements follow [`paper/ucplanar.tex`](paper/ucplanar.tex), the text of
