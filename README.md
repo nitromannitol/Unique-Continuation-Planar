@@ -9,12 +9,10 @@ A Lean 4 formalization of the paper
 > [*Unique continuation on planar graphs*](https://arxiv.org/abs/2309.13728),
 > Discrete Analysis 2025:16, [doi:10.19086/da.144015](https://doi.org/10.19086/da.144015).
 
-The paper proves a Liouville theorem on periodic planar graphs with periodic edge weights: a
-harmonic function that is bounded by 1 on all but a small fraction of the graph is constant. The
-key step is a unique continuation result, proved by a topological argument about level sets in
-the plane. Every numbered result of the paper is proved in Lean, with no `sorry` and only the
-standard axioms, and so are the results that the paper quotes from other works. Nothing is assumed
-beyond the setting of the paper, whose corrected text is in [`paper/`](paper/).
+On a periodic planar graph with periodic conductances, a harmonic function bounded by one on all but a sufficiently small fraction of sites in large balls is constant.
+The proof uses the way positive and negative level sets meet in a planar drawing.
+The local unique continuation estimate holds for uniformly elliptic conductances, with constants depending on the ellipticity ratio.
+Lean proves every numbered result of the [corrected paper](paper/).
 
 ## The paper
 
