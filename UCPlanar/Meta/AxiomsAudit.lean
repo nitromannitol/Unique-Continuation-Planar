@@ -46,6 +46,7 @@ This file is not imported by the library root; the report runs when it is built 
 #print axioms UCPlanar.PeriodicGraph.existsUnique_infinite_component_deleteEdges
 #print axioms UCPlanar.PeriodicGraph.bridge_deleteEdges_components
 #print axioms UCPlanar.PeriodicGraph.exists_finite_bridge_side
+#print axioms UCPlanar.PeriodicGraph.exists_uniform_finite_bridge_component_card
 
 #print axioms UCPlanar.Frozen.liouville_of_periodic
 #print axioms UCPlanar.Frozen.uniformlyBounded_unconditional

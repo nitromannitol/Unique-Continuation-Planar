@@ -100,4 +100,107 @@ theorem exists_finite_bridge_side {V : Type*} (P : PeriodicGraph V) {a b : V}
   · obtain ⟨K, hK⟩ := hside b a hb hne.symm Sym2.eq_swap
     exact ⟨b, a, K, Sym2.eq_swap, hK⟩
 
+/-- Every oriented edge is a translate of an edge adjacent to a base representative. -/
+theorem exists_shift_base_neighbor {V : Type*} (P : PeriodicGraph V) (o : V)
+    {x y : V} (hxy : P.graph.Adj x y) :
+    ∃ v ∈ P.baseReps o, ∃ w ∈ P.graph.neighborFinset v,
+      ∃ a : LatticeProb.Site 2, P.shift a v = x ∧ P.shift a w = y := by
+  classical
+  obtain ⟨v, hv, a, ha⟩ := P.covers_baseReps o x
+  have hy : y ∈ P.graph.neighborFinset (P.shift a v) := by
+    rw [ha, SimpleGraph.mem_neighborFinset]
+    exact hxy
+  rw [P.neighborFinset_shift] at hy
+  obtain ⟨w, hw, haw⟩ := Finset.mem_image.mp hy
+  exact ⟨v, hv, w, hw, a, ha, haw⟩
+
+/-- Shifting the endpoints gives an isomorphism of the singleton-deleted graphs. -/
+noncomputable def shiftDeleteEdgeIso {V : Type*} (P : PeriodicGraph V)
+    (a : LatticeProb.Site 2) (v w : V) :
+    P.graph.deleteEdges {s(v, w)} ≃g
+      P.graph.deleteEdges {s(P.shift a v, P.shift a w)} where
+  toEquiv :=
+    { toFun := P.shift a
+      invFun := P.shift (-a)
+      left_inv := fun x => by rw [← P.shift_add, neg_add_cancel, P.shift_zero]
+      right_inv := fun x => by rw [← P.shift_add, add_neg_cancel, P.shift_zero] }
+  map_rel_iff' := by
+    intro x y
+    change (P.graph.deleteEdges {s(P.shift a v, P.shift a w)}).Adj
+      (P.shift a x) (P.shift a y) ↔ (P.graph.deleteEdges {s(v, w)}).Adj x y
+    simp only [SimpleGraph.deleteEdges_adj, Set.mem_singleton_iff, P.shift_adj,
+      Sym2.eq_iff, (P.shift_injective a).eq_iff]
+
+/-- A shift sends the support of an endpoint component to the corresponding support. -/
+theorem shift_deleteEdge_component_supp {V : Type*} (P : PeriodicGraph V)
+    (a : LatticeProb.Site 2) (v w u : V) :
+    ((P.graph.deleteEdges {s(P.shift a v, P.shift a w)}).connectedComponentMk
+      (P.shift a u)).supp =
+    P.shift a '' ((P.graph.deleteEdges {s(v, w)}).connectedComponentMk u).supp := by
+  let e := P.shiftDeleteEdgeIso a v w
+  have hm : ∀ x, P.shift a x ∈
+      ((P.graph.deleteEdges {s(P.shift a v, P.shift a w)}).connectedComponentMk
+        (P.shift a u)).supp ↔
+      x ∈ ((P.graph.deleteEdges {s(v, w)}).connectedComponentMk u).supp := by
+    intro x
+    simp only [SimpleGraph.ConnectedComponent.mem_supp_iff, SimpleGraph.ConnectedComponent.eq]
+    exact SimpleGraph.Iso.reachable_iff (φ := e)
+  ext x
+  obtain ⟨y, rfl⟩ : ∃ y, P.shift a y = x :=
+    ⟨P.shift (-a) x, by rw [← P.shift_add, add_neg_cancel, P.shift_zero]⟩
+  constructor
+  · intro hx
+    exact ⟨y, (hm y).mp hx, rfl⟩
+  · rintro ⟨z, hz, hzy⟩
+    have : z = y := P.shift_injective a hzy
+    subst z
+    exact (hm y).mpr hz
+
+/-- Finite components cut off by bridges have uniformly bounded cardinality. -/
+theorem exists_uniform_finite_bridge_component_card {V : Type*} (P : PeriodicGraph V) :
+    ∃ N : ℕ, ∀ (x y : V), P.graph.Adj x y → P.graph.IsBridge s(x, y) →
+      ∀ C : (P.graph.deleteEdges {s(x, y)}).ConnectedComponent,
+        C.supp.Finite → C.supp.ncard ≤ N := by
+  classical
+  obtain ⟨o⟩ := P.connected.nonempty
+  let f : V → V → V → ℕ := fun v w u =>
+    if h : ((P.graph.deleteEdges {s(v, w)}).connectedComponentMk u).supp.Finite then
+      h.toFinset.card else 0
+  let N := (P.baseReps o).sup fun v => (P.graph.neighborFinset v).sup fun w =>
+    max (f v w v) (f v w w)
+  refine ⟨N, ?_⟩
+  intro x y hxy hbridge C hfinite
+  obtain ⟨v, hv, w, hw, a, rfl, rfl⟩ := P.exists_shift_base_neighbor o hxy
+  have hbound (u : V) (hu : u = v ∨ u = w)
+      (hfin : ((P.graph.deleteEdges {s(P.shift a v, P.shift a w)}).connectedComponentMk
+        (P.shift a u)).supp.Finite) :
+      ((P.graph.deleteEdges {s(P.shift a v, P.shift a w)}).connectedComponentMk
+        (P.shift a u)).supp.ncard ≤ N := by
+    have hs : ((P.graph.deleteEdges {s(v, w)}).connectedComponentMk u).supp.Finite := by
+      apply Set.Finite.of_finite_image _ (P.shift_injective a).injOn
+      rw [← P.shift_deleteEdge_component_supp a v w u]
+      exact hfin
+    have hc : ((P.graph.deleteEdges {s(P.shift a v, P.shift a w)}).connectedComponentMk
+        (P.shift a u)).supp.ncard = f v w u := by
+      rw [P.shift_deleteEdge_component_supp, Set.ncard_image_of_injective _
+        (P.shift_injective a), Set.ncard_eq_toFinset_card _ hs]
+      simp only [f, dif_pos hs]
+    have hle : f v w u ≤ max (f v w v) (f v w w) := by
+      rcases hu with rfl | rfl
+      · exact le_max_left _ _
+      · exact le_max_right _ _
+    rw [hc]
+    have h₁ : max (f v w v) (f v w w) ≤
+        (P.graph.neighborFinset v).sup (fun z => max (f v z v) (f v z z)) :=
+      Finset.le_sup (f := fun z => max (f v z v) (f v z z)) hw
+    have h₂ : (P.graph.neighborFinset v).sup (fun z => max (f v z v) (f v z z)) ≤ N :=
+      Finset.le_sup (f := fun q => (P.graph.neighborFinset q).sup
+        (fun z => max (f q z q) (f q z z))) hv
+    exact hle.trans (h₁.trans h₂)
+  rcases (P.bridge_deleteEdges_components hxy hbridge).2 C with hC | hC
+  · subst C
+    exact hbound v (Or.inl rfl) hfinite
+  · subst C
+    exact hbound w (Or.inr rfl) hfinite
+
 end UCPlanar.PeriodicGraph
