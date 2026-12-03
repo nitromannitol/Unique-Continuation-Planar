@@ -120,6 +120,8 @@ import UCPlanar.Support.PeriodicTwoEdgeFiniteAttachments
 import UCPlanar.Support.PeriodicTwoEdgeEffectivePositive
 import UCPlanar.Support.FiniteTwoEdgeExits
 import UCPlanar.Support.FiniteTwoEdgeEffectiveSymmetry
+import UCPlanar.Support.PeriodicTwoEdgeReducedConductance
+import UCPlanar.Support.PeriodicTwoEdgeReducedIsCond
 import UCPlanar.Support.BandSign
 import UCPlanar.Support.BandCoarse
 import UCPlanar.Support.Poly.Basic

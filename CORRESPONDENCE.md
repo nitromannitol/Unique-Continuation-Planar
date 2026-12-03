@@ -103,6 +103,11 @@ is positive and independent of the order of the exits
 `UCPlanar.Support.eq_or_eq_of_adj_of_card_finiteEdgeBoundary_eq_two`,
 `UCPlanar.Support.effCond_symm`).
 
+On the retained graph the reduced conductance adds the effective conductance of each joining
+side to the original conductance of the same endpoints. This is an admissible conductance on the
+reduced simple graph (`UCPlanar.PeriodicGraph.twoEdgeReducedConductance`,
+`UCPlanar.PeriodicGraph.isCond_twoEdgeReducedConductance`).
+
 The simultaneous periodic reduction and transfer of the density bound from the reduced graph back
 to `G` remain open.
 

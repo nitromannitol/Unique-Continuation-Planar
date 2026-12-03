@@ -18,6 +18,8 @@ import UCPlanar.Support.PeriodicTwoEdgeFiniteAttachments
 import UCPlanar.Support.PeriodicTwoEdgeEffectivePositive
 import UCPlanar.Support.FiniteTwoEdgeExits
 import UCPlanar.Support.FiniteTwoEdgeEffectiveSymmetry
+import UCPlanar.Support.PeriodicTwoEdgeReducedConductance
+import UCPlanar.Support.PeriodicTwoEdgeReducedIsCond
 
 /-!
 # Axioms audit
@@ -130,3 +132,9 @@ This file is not imported by the library root; the report runs when it is built 
 #print axioms UCPlanar.PeriodicGraph.effCond_pos_of_mem_maximalFiniteTwoEdgeSides
 #print axioms UCPlanar.Support.eq_or_eq_of_adj_of_card_finiteEdgeBoundary_eq_two
 #print axioms UCPlanar.Support.effCond_symm
+
+-- The conductance on the simultaneous reduction graph
+#print axioms UCPlanar.PeriodicGraph.maximalFiniteTwoEdgeSidesBetween
+#print axioms UCPlanar.PeriodicGraph.mem_maximalFiniteTwoEdgeSidesBetween
+#print axioms UCPlanar.PeriodicGraph.twoEdgeReducedConductance
+#print axioms UCPlanar.PeriodicGraph.isCond_twoEdgeReducedConductance
