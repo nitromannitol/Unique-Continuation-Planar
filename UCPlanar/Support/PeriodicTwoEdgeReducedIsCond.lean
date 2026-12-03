@@ -72,7 +72,7 @@ theorem isCond_twoEdgeReducedConductance (hP : P.graph.IsEdgeConnected 2)
       fun h => huv (P.twoEdgeReductionGraph_adj_of_adj h)
     by_cases hne : u ≠ v
     · have hempty : P.maximalFiniteTwoEdgeSidesBetween hP u v = ∅ := by
-        apply Finset.eq_empty_iff_forall_not_mem.mpr
+        apply Finset.eq_empty_iff_forall_notMem.mpr
         intro S hS
         obtain ⟨hS, ⟨x, hx, hxu⟩, ⟨y, hy, hyv⟩⟩ :=
           (P.mem_maximalFiniteTwoEdgeSidesBetween hP u v S).1 hS
