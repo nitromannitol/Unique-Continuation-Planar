@@ -116,6 +116,10 @@ import UCPlanar.Support.PeriodicTwoEdgeSides
 import UCPlanar.Support.PeriodicTwoEdgeReductionConnected
 import UCPlanar.Support.PeriodicTwoEdgeReductionMetric
 import UCPlanar.Support.PeriodicTwoEdgeReducedPeriodicGraph
+import UCPlanar.Support.PeriodicTwoEdgeFiniteAttachments
+import UCPlanar.Support.PeriodicTwoEdgeEffectivePositive
+import UCPlanar.Support.FiniteTwoEdgeExits
+import UCPlanar.Support.FiniteTwoEdgeEffectiveSymmetry
 import UCPlanar.Support.BandSign
 import UCPlanar.Support.BandCoarse
 import UCPlanar.Support.Poly.Basic

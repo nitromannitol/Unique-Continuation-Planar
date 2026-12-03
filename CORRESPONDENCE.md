@@ -95,6 +95,14 @@ This graph inherits the original period, proper coordinates and a finite cover b
 The uniform distance comparison gives finite balls
 (`UCPlanar.PeriodicGraph.twoEdgeReducedPeriodicGraph`).
 
+Only finitely many maximal sides attach to each retained vertex. When such a side has two
+distinct retained exits, those exits exhaust its exterior attachments. Its effective conductance
+is positive and independent of the order of the exits
+(`UCPlanar.PeriodicGraph.finite_maximalFiniteTwoEdgeSides_adjacent`,
+`UCPlanar.PeriodicGraph.effCond_pos_of_mem_maximalFiniteTwoEdgeSides`,
+`UCPlanar.Support.eq_or_eq_of_adj_of_card_finiteEdgeBoundary_eq_two`,
+`UCPlanar.Support.effCond_symm`).
+
 The simultaneous periodic reduction and transfer of the density bound from the reduced graph back
 to `G` remain open.
 

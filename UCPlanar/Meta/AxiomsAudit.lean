@@ -14,6 +14,10 @@ import UCPlanar.Support.PeriodicTwoEdgeSides
 import UCPlanar.Support.PeriodicTwoEdgeReductionConnected
 import UCPlanar.Support.PeriodicTwoEdgeReductionMetric
 import UCPlanar.Support.PeriodicTwoEdgeReducedPeriodicGraph
+import UCPlanar.Support.PeriodicTwoEdgeFiniteAttachments
+import UCPlanar.Support.PeriodicTwoEdgeEffectivePositive
+import UCPlanar.Support.FiniteTwoEdgeExits
+import UCPlanar.Support.FiniteTwoEdgeEffectiveSymmetry
 
 /-!
 # Axioms audit
@@ -120,3 +124,9 @@ This file is not imported by the library root; the report runs when it is built 
 #print axioms UCPlanar.PeriodicGraph.exists_uniform_twoEdgeReductionGraph_dist
 #print axioms UCPlanar.PeriodicGraph.twoEdgeReductionGraph_finite_balls
 #print axioms UCPlanar.PeriodicGraph.twoEdgeReducedPeriodicGraph
+
+-- The attachment families and two-exit conductances
+#print axioms UCPlanar.PeriodicGraph.finite_maximalFiniteTwoEdgeSides_adjacent
+#print axioms UCPlanar.PeriodicGraph.effCond_pos_of_mem_maximalFiniteTwoEdgeSides
+#print axioms UCPlanar.Support.eq_or_eq_of_adj_of_card_finiteEdgeBoundary_eq_two
+#print axioms UCPlanar.Support.effCond_symm
