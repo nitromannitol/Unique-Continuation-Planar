@@ -14,7 +14,7 @@ open SimpleGraph
 
 variable {V : Type*} (P : PeriodicGraph V)
 
-/-- The inclusion of retained vertices has uniformly bounded metric distortion. -/
+/-- Original distances are at most a fixed multiple of reduced distances. -/
 theorem exists_uniform_twoEdgeReductionGraph_dist (hP : P.graph.IsEdgeConnected 2) :
     ∃ L : ℕ, 1 ≤ L ∧ ∀ u v : P.TwoEdgeRemainder,
       P.graph.dist u.val v.val ≤ L * P.twoEdgeReductionGraph.dist u v := by

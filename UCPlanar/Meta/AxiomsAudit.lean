@@ -13,6 +13,7 @@ import UCPlanar.Support.TopoDualCut
 import UCPlanar.Support.PeriodicTwoEdgeSides
 import UCPlanar.Support.PeriodicTwoEdgeReductionConnected
 import UCPlanar.Support.PeriodicTwoEdgeReductionMetric
+import UCPlanar.Support.PeriodicTwoEdgeReducedPeriodicGraph
 
 /-!
 # Axioms audit
@@ -114,3 +115,8 @@ This file is not imported by the library root; the report runs when it is built 
 #print axioms UCPlanar.PeriodicGraph.exists_path_in_finiteTwoEdgeSide
 #print axioms UCPlanar.PeriodicGraph.exists_uniform_twoEdgeReductionGraph_walk
 #print axioms UCPlanar.PeriodicGraph.twoEdgeReductionGraph_locallyFinite
+
+-- The metric and periodic structure on the retained graph
+#print axioms UCPlanar.PeriodicGraph.exists_uniform_twoEdgeReductionGraph_dist
+#print axioms UCPlanar.PeriodicGraph.twoEdgeReductionGraph_finite_balls
+#print axioms UCPlanar.PeriodicGraph.twoEdgeReducedPeriodicGraph

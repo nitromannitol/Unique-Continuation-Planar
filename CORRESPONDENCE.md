@@ -91,6 +91,9 @@ The simple graph on the retained vertices keeps original edges between them and 
 exits of each maximal side. It is connected and locally finite, with translation-invariant
 adjacency. Every reduced edge lifts to a uniformly bounded original walk
 (`UCPlanar.PeriodicGraph.twoEdgeReductionGraph`).
+This graph inherits the original period, proper coordinates and a finite cover by vertex orbits.
+The uniform distance comparison gives finite balls
+(`UCPlanar.PeriodicGraph.twoEdgeReducedPeriodicGraph`).
 
 The simultaneous periodic reduction and transfer of the density bound from the reduced graph back
 to `G` remain open.
