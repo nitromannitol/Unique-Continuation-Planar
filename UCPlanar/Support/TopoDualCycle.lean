@@ -147,4 +147,142 @@ theorem exists_opposite_halfBalls_of_shared_edge (Q : UCPlanar.PeriodicPlaneGrap
     (arcOf_subset_trace Q.embedding hp) hline (hinc hp).1 (hinc hp).2
   exact ⟨p, hp, hpv, ε, hε, l, hl, harc, hline, s, hsF, hsH⟩
 
+/-- Opposite local half-balls assign two connected sets to opposite complementary regions. -/
+private theorem opposite_regions_of_halfBalls
+    {C U W F H : Set UCPlanar.Plane} {p : UCPlanar.Plane} {ε : ℝ} {l : ℝ × ℝ × ℝ}
+    {s : Bool} (hε : 0 < ε) (hU : IsOpen U) (hW : IsOpen W) (hUW : Disjoint U W)
+    (hcover : U ∪ W = Cᶜ) (hpU : p ∈ closure U) (hpW : p ∈ closure W)
+    (hline : Metric.ball p ε ∩ lineSet l ⊆ C)
+    (hF : IsPreconnected F) (hH : IsPreconnected H) (hFn : F.Nonempty) (hHn : H.Nonempty)
+    (hFC : F ⊆ Cᶜ) (hHC : H ⊆ Cᶜ)
+    (hFs : Metric.ball p ε ∩ halfPlane s l ⊆ F)
+    (hHs : Metric.ball p ε ∩ halfPlane (!s) l ⊆ H) :
+    (F ⊆ U ∧ H ⊆ W) ∨ (F ⊆ W ∧ H ⊆ U) := by
+  have hlocal : Metric.ball p ε ∩ (lineSet l)ᶜ ⊆ F ∪ H := by
+    rintro q ⟨hqb, hql⟩
+    obtain ⟨t, ht⟩ := exists_mem_halfPlane hql
+    by_cases hts : t = s
+    · left
+      apply hFs
+      exact ⟨hqb, hts ▸ ht⟩
+    · right
+      apply hHs
+      have ht' : t = !s := by
+        cases s <;> cases t <;> simp_all
+      exact ⟨hqb, ht' ▸ ht⟩
+  have hmeet : ∀ R : Set UCPlanar.Plane, p ∈ closure R → R ⊆ Cᶜ →
+      (F ∩ R).Nonempty ∨ (H ∩ R).Nonempty := by
+    intro R hpR hRC
+    obtain ⟨q, hqb, hqR⟩ := (mem_closure_iff.mp hpR)
+      (Metric.ball p ε) Metric.isOpen_ball (Metric.mem_ball_self hε)
+    have hql : q ∉ lineSet l := fun hq => hRC hqR (hline ⟨hqb, hq⟩)
+    rcases hlocal ⟨hqb, hql⟩ with hqF | hqH
+    · exact Or.inl ⟨q, hqF, hqR⟩
+    · exact Or.inr ⟨q, hqH, hqR⟩
+  have hFreg : F ⊆ U ∨ F ⊆ W := by
+    obtain ⟨q, hq⟩ := hFn
+    have hcov : F ⊆ U ∪ W := by rw [hcover]; exact hFC
+    rcases hcov hq with hqU | hqW
+    · exact Or.inl (hF.subset_left_of_subset_union hU hW hUW hcov ⟨q, hq, hqU⟩)
+    · exact Or.inr (hF.subset_right_of_subset_union hU hW hUW hcov ⟨q, hq, hqW⟩)
+  have hHreg : H ⊆ U ∨ H ⊆ W := by
+    obtain ⟨q, hq⟩ := hHn
+    have hcov : H ⊆ U ∪ W := by rw [hcover]; exact hHC
+    rcases hcov hq with hqU | hqW
+    · exact Or.inl (hH.subset_left_of_subset_union hU hW hUW hcov ⟨q, hq, hqU⟩)
+    · exact Or.inr (hH.subset_right_of_subset_union hU hW hUW hcov ⟨q, hq, hqW⟩)
+  have hUC : U ⊆ Cᶜ := by rw [← hcover]; exact Set.subset_union_left
+  have hWC : W ⊆ Cᶜ := by rw [← hcover]; exact Set.subset_union_right
+  rcases hFreg with hFU | hFW <;> rcases hHreg with hHU | hHW
+  · rcases hmeet W hpW hWC with ⟨q, hqF, hqW⟩ | ⟨q, hqH, hqW⟩
+    · exact (Set.disjoint_left.mp hUW (hFU hqF) hqW).elim
+    · exact (Set.disjoint_left.mp hUW (hHU hqH) hqW).elim
+  · exact Or.inl ⟨hFU, hHW⟩
+  · exact Or.inr ⟨hFW, hHU⟩
+  · rcases hmeet U hpU hUC with ⟨q, hqF, hqU⟩ | ⟨q, hqH, hqU⟩
+    · exact (Set.disjoint_left.mp hUW hqU (hFW hqF)).elim
+    · exact (Set.disjoint_left.mp hUW hqU (hHW hqH)).elim
+
+/-- Distinct faces sharing an edge of a cycle lie in opposite complementary regions of the
+cycle. -/
+theorem faces_on_opposite_sides_of_cycle (Q : UCPlanar.PeriodicPlaneGraph V)
+    {o : V} (γ : Q.graph.Walk o o) (hγ : γ.IsCycle) {e : Sym2 V} (he : e ∈ γ.edges)
+    {F H : Set UCPlanar.Plane} (hF : Q.embedding.IsFace F) (hH : Q.embedding.IsFace H)
+    (hFH : F ≠ H) (hinc : Q.embedding.arcOf e ⊆ frontier F ∩ frontier H) :
+    (F ⊆ planeHomeo ⁻¹' Schoenflies.inside (topoTrace Q.embedding γ) ∧
+      H ⊆ planeHomeo ⁻¹' Schoenflies.outside (topoTrace Q.embedding γ)) ∨
+    (F ⊆ planeHomeo ⁻¹' Schoenflies.outside (topoTrace Q.embedding γ) ∧
+      H ⊆ planeHomeo ⁻¹' Schoenflies.inside (topoTrace Q.embedding γ)) := by
+  let C := topoTrace Q.embedding γ
+  let T := Q.embedding.walkTrace γ
+  let U := planeHomeo ⁻¹' Schoenflies.inside C
+  let W := planeHomeo ⁻¹' Schoenflies.outside C
+  have hpre : planeHomeo ⁻¹' C = T := Set.preimage_image_eq _ planeHomeo.injective
+  have hsep : Schoenflies.IsSeparating C := isSeparating_topoTrace_cycle Q.embedding γ hγ
+  have hU : IsOpen U := hsep.isOpen_inside.preimage planeHomeo.continuous
+  have hW : IsOpen W := hsep.isOpen_outside.preimage planeHomeo.continuous
+  have hUW : Disjoint U W := Schoenflies.disjoint_inside_outside.preimage planeHomeo
+  have hcover : U ∪ W = Tᶜ := by
+    change planeHomeo ⁻¹' (Schoenflies.inside C ∪ Schoenflies.outside C) = Tᶜ
+    rw [Schoenflies.inside_union_outside, Set.preimage_compl, hpre]
+  have hfrontU : frontier U = T := by
+    change frontier (planeHomeo ⁻¹' Schoenflies.inside C) = T
+    rw [← planeHomeo.preimage_frontier, hsep.frontier_inside, hpre]
+  have hfrontW : frontier W = T := by
+    change frontier (planeHomeo ⁻¹' Schoenflies.outside C) = T
+    rw [← planeHomeo.preimage_frontier, hsep.frontier_outside, hpre]
+  have harcT : Q.embedding.arcOf e ⊆ T := by
+    intro q hq
+    exact edgesTrace_walkEdges_subset Q.embedding γ (Set.mem_biUnion he hq)
+  obtain ⟨p, hp, -, ε, hε, l, -, harc, hline, s, hsF, hsH⟩ :=
+    exists_opposite_halfBalls_of_shared_edge Q hF hH hFH (γ.edges_subset_edgeSet he) hinc
+  have hpT : p ∈ T := harcT hp
+  have hpU : p ∈ closure U := frontier_subset_closure (hfrontU.symm ▸ hpT)
+  have hpW : p ∈ closure W := frontier_subset_closure (hfrontW.symm ▸ hpT)
+  have hlineT : Metric.ball p ε ∩ lineSet l ⊆ T := by
+    intro q hq
+    have hq' : q ∈ Metric.ball p ε ∩ Q.embedding.trace := by rw [hline]; exact hq
+    rw [harc] at hq'
+    exact harcT hq'.2
+  have hFC : F ⊆ Tᶜ := fun q hq hqT =>
+    isFace_subset_compl_trace Q.embedding hF hq (walkTrace_subset_trace Q.embedding γ hqT)
+  have hHC : H ⊆ Tᶜ := fun q hq hqT =>
+    isFace_subset_compl_trace Q.embedding hH hq (walkTrace_subset_trace Q.embedding γ hqT)
+  exact opposite_regions_of_halfBalls hε hU hW hUW hcover hpU hpW hlineT
+    (isFace_isPreconnected Q.embedding hF) (isFace_isPreconnected Q.embedding hH)
+    (isFace_nonempty Q.embedding hF) (isFace_nonempty Q.embedding hH) hFC hHC hsF hsH
+
+/-- The common frontier of two distinct faces incident to an edge of a cycle lies on the
+cycle. -/
+theorem common_frontier_subset_walkTrace_of_shared_edge (Q : UCPlanar.PeriodicPlaneGraph V)
+    {o : V} (γ : Q.graph.Walk o o) (hγ : γ.IsCycle) {e : Sym2 V} (he : e ∈ γ.edges)
+    {F H : Set UCPlanar.Plane} (hF : Q.embedding.IsFace F) (hH : Q.embedding.IsFace H)
+    (hFH : F ≠ H) (hinc : Q.embedding.arcOf e ⊆ frontier F ∩ frontier H) :
+    frontier F ∩ frontier H ⊆ Q.embedding.walkTrace γ := by
+  let C := topoTrace Q.embedding γ
+  let T := Q.embedding.walkTrace γ
+  let U := planeHomeo ⁻¹' Schoenflies.inside C
+  let W := planeHomeo ⁻¹' Schoenflies.outside C
+  have hpre : planeHomeo ⁻¹' C = T := Set.preimage_image_eq _ planeHomeo.injective
+  have hsep : Schoenflies.IsSeparating C := isSeparating_topoTrace_cycle Q.embedding γ hγ
+  have hUW : Disjoint U W := Schoenflies.disjoint_inside_outside.preimage planeHomeo
+  have hfrontU : frontier U = T := by
+    change frontier (planeHomeo ⁻¹' Schoenflies.inside C) = T
+    rw [← planeHomeo.preimage_frontier, hsep.frontier_inside, hpre]
+  have hfrontW : frontier W = T := by
+    change frontier (planeHomeo ⁻¹' Schoenflies.outside C) = T
+    rw [← planeHomeo.preimage_frontier, hsep.frontier_outside, hpre]
+  have hclU : closure U = U ∪ T := by rw [closure_eq_self_union_frontier, hfrontU]
+  have hclW : closure W = W ∪ T := by rw [closure_eq_self_union_frontier, hfrontW]
+  have hregions := faces_on_opposite_sides_of_cycle Q γ hγ he hF hH hFH hinc
+  rintro q ⟨hqF, hqH⟩
+  by_contra hqT
+  rcases hregions with ⟨hFU, hHW⟩ | ⟨hFW, hHU⟩
+  · have hqU : q ∈ U := ((hclU ▸ closure_mono hFU (frontier_subset_closure hqF))).resolve_right hqT
+    have hqW : q ∈ W := ((hclW ▸ closure_mono hHW (frontier_subset_closure hqH))).resolve_right hqT
+    exact Set.disjoint_left.mp hUW hqU hqW
+  · have hqW : q ∈ W := ((hclW ▸ closure_mono hFW (frontier_subset_closure hqF))).resolve_right hqT
+    have hqU : q ∈ U := ((hclU ▸ closure_mono hHU (frontier_subset_closure hqH))).resolve_right hqT
+    exact Set.disjoint_left.mp hUW hqU hqW
+
 end UCPlanar.Support
