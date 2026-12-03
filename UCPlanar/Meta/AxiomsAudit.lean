@@ -9,6 +9,7 @@ import UCPlanar.Proved.ZeroRemark
 import UCPlanar.Proved.StepOne
 import UCPlanar.Support.PeriodicBridge
 import UCPlanar.Support.PeriodicTwoEdgeCut
+import UCPlanar.Support.TopoDualCut
 
 /-!
 # Axioms audit
@@ -49,6 +50,12 @@ This file is not imported by the library root; the report runs when it is built 
 #print axioms UCPlanar.PeriodicGraph.exists_finite_bridge_side
 #print axioms UCPlanar.PeriodicGraph.exists_uniform_finite_bridge_component_card
 #print axioms UCPlanar.PeriodicGraph.exists_finite_two_edge_cut_side
+#print axioms UCPlanar.Support.not_connected_deleteEdges_of_shared_faces
+#print axioms UCPlanar.Support.exists_finite_two_edge_cut_side_of_shared_faces
+#print axioms UCPlanar.Support.exists_regular_point_arcOf
+#print axioms UCPlanar.Support.exists_opposite_halfBalls_of_shared_edge
+#print axioms UCPlanar.Support.faces_on_opposite_sides_of_cycle
+#print axioms UCPlanar.Support.common_frontier_subset_walkTrace_of_shared_edge
 
 #print axioms UCPlanar.Frozen.liouville_of_periodic
 #print axioms UCPlanar.Frozen.uniformlyBounded_unconditional
