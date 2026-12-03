@@ -81,6 +81,12 @@ These supporting results supplement the registered statements.
 
 The proof of Theorem 1.3 works on `G` itself. The library also proves finite-deletion one-endedness,
 the finite-side description for bridges, and the electrical reductions for individual finite pieces.
+The finite vertex sets with two boundary edges have uniformly bounded sizes in a 2-edge-connected
+periodic graph (`UCPlanar.PeriodicGraph.exists_uniform_card_of_finiteEdgeBoundary_eq_two`). The
+inclusion-maximal sets cover all such sets, are pairwise disjoint with no edges between them, and
+are closed under translations. Some vertices lie outside every maximal set
+(`UCPlanar.PeriodicGraph.maximalFiniteTwoEdgeSides`).
+
 The simultaneous periodic reduction and transfer of the density bound from the reduced graph back
 to `G` remain open.
 

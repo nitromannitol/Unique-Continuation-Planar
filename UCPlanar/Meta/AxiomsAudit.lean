@@ -10,6 +10,7 @@ import UCPlanar.Proved.StepOne
 import UCPlanar.Support.PeriodicBridge
 import UCPlanar.Support.PeriodicTwoEdgeCut
 import UCPlanar.Support.TopoDualCut
+import UCPlanar.Support.PeriodicTwoEdgeSides
 
 /-!
 # Axioms audit
@@ -63,3 +64,27 @@ This file is not imported by the library root; the report runs when it is built 
 #print axioms UCPlanar.Frozen.polynomialApproximation_unconditional
 #print axioms UCPlanar.Frozen.threeBall_unconditional
 #print axioms UCPlanar.Frozen.periodicLowerBound_unconditional
+
+-- Maximal finite sides of two-edge cuts
+#print axioms UCPlanar.PeriodicGraph.exists_uniform_dist_of_two_edge_cut
+#print axioms UCPlanar.PeriodicGraph.exists_finite_component_deleteEdges_subset
+#print axioms UCPlanar.PeriodicGraph.shiftDeleteTwoEdgesIso
+#print axioms UCPlanar.PeriodicGraph.exists_uniform_finite_two_edge_component_card
+#print axioms UCPlanar.Support.finiteEdgeBoundary
+#print axioms UCPlanar.Support.mem_finiteEdgeBoundary
+#print axioms UCPlanar.Support.card_finiteEdgeBoundary_union_add_inter_le
+#print axioms UCPlanar.Support.not_reachable_deleteEdges_finiteEdgeBoundary
+#print axioms UCPlanar.Support.two_le_card_finiteEdgeBoundary
+#print axioms UCPlanar.Support.connectedComponentMk_supp_deleteEdges_finiteEdgeBoundary
+#print axioms UCPlanar.Support.card_finiteEdgeBoundary_union_eq_two
+#print axioms UCPlanar.Support.exists_maximal_finiteEdgeBoundary_card_eq_two
+#print axioms UCPlanar.Support.disjoint_nonadj_of_maximal_finiteEdgeBoundary_card_eq_two
+#print axioms UCPlanar.PeriodicGraph.finiteEdgeBoundary_image_shift
+#print axioms UCPlanar.PeriodicGraph.card_finiteEdgeBoundary_image_shift
+#print axioms UCPlanar.PeriodicGraph.image_shift_maximal_finiteEdgeBoundary_card_eq_two
+#print axioms UCPlanar.PeriodicGraph.exists_uniform_card_of_finiteEdgeBoundary_eq_two
+#print axioms UCPlanar.PeriodicGraph.maximalFiniteTwoEdgeSides
+#print axioms UCPlanar.PeriodicGraph.exists_mem_maximalFiniteTwoEdgeSides
+#print axioms UCPlanar.PeriodicGraph.disjoint_nonadj_of_mem_maximalFiniteTwoEdgeSides
+#print axioms UCPlanar.PeriodicGraph.image_shift_mem_maximalFiniteTwoEdgeSides
+#print axioms UCPlanar.PeriodicGraph.exists_outside_maximalFiniteTwoEdgeSides
