@@ -49,4 +49,26 @@ theorem card_finiteEdgeBoundary_image_shift (z : LatticeProb.Site 2) (S : Finset
   rw [P.finiteEdgeBoundary_image_shift]
   exact Finset.card_image_of_injective _ (Sym2.map.injective (P.shift_injective z))
 
+/-- Translating an inclusion-maximal finite set with two boundary edges preserves maximality. -/
+theorem image_shift_maximal_finiteEdgeBoundary_card_eq_two
+    (z : LatticeProb.Site 2) (S : Finset V)
+    (hS : (finiteEdgeBoundary P.graph S).card = 2)
+    (hmax : ∀ U : Finset V, S ⊆ U → (finiteEdgeBoundary P.graph U).card = 2 → S = U) :
+    (finiteEdgeBoundary P.graph (S.image (P.shift z))).card = 2 ∧
+      ∀ U : Finset V, S.image (P.shift z) ⊆ U →
+        (finiteEdgeBoundary P.graph U).card = 2 → S.image (P.shift z) = U := by
+  refine ⟨(P.card_finiteEdgeBoundary_image_shift z S).trans hS, ?_⟩
+  intro U hSU hU
+  have hback : S ⊆ U.image (P.shift (-z)) := by
+    intro x hx
+    refine Finset.mem_image.mpr ⟨P.shift z x, hSU (Finset.mem_image_of_mem _ hx), ?_⟩
+    rw [← P.shift_add, neg_add_cancel, P.shift_zero]
+  have heq := hmax _ hback ((P.card_finiteEdgeBoundary_image_shift (-z) U).trans hU)
+  calc
+    S.image (P.shift z) = (U.image (P.shift (-z))).image (P.shift z) :=
+      congrArg (Finset.image (P.shift z)) heq
+    _ = U := by
+      simp only [Finset.image_image, Function.comp_def, ← P.shift_add, add_neg_cancel,
+        P.shift_zero, Finset.image_id']
+
 end UCPlanar.PeriodicGraph
