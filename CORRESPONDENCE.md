@@ -87,6 +87,11 @@ inclusion-maximal sets cover all such sets, are pairwise disjoint with no edges 
 are closed under translations. Some vertices lie outside every maximal set
 (`UCPlanar.PeriodicGraph.maximalFiniteTwoEdgeSides`).
 
+The simple graph on the retained vertices keeps original edges between them and joins distinct
+exits of each maximal side. It is connected and locally finite, with translation-invariant
+adjacency. Every reduced edge lifts to a uniformly bounded original walk
+(`UCPlanar.PeriodicGraph.twoEdgeReductionGraph`).
+
 The simultaneous periodic reduction and transfer of the density bound from the reduced graph back
 to `G` remain open.
 

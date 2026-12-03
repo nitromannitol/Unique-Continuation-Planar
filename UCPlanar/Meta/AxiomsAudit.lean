@@ -11,6 +11,8 @@ import UCPlanar.Support.PeriodicBridge
 import UCPlanar.Support.PeriodicTwoEdgeCut
 import UCPlanar.Support.TopoDualCut
 import UCPlanar.Support.PeriodicTwoEdgeSides
+import UCPlanar.Support.PeriodicTwoEdgeReductionConnected
+import UCPlanar.Support.PeriodicTwoEdgeReductionMetric
 
 /-!
 # Axioms audit
@@ -88,3 +90,27 @@ This file is not imported by the library root; the report runs when it is built 
 #print axioms UCPlanar.PeriodicGraph.disjoint_nonadj_of_mem_maximalFiniteTwoEdgeSides
 #print axioms UCPlanar.PeriodicGraph.image_shift_mem_maximalFiniteTwoEdgeSides
 #print axioms UCPlanar.PeriodicGraph.exists_outside_maximalFiniteTwoEdgeSides
+
+-- The graph on the retained vertices of the two-edge reduction
+#print axioms UCPlanar.PeriodicGraph.twoEdgeRemainder
+#print axioms UCPlanar.PeriodicGraph.TwoEdgeRemainder
+#print axioms UCPlanar.PeriodicGraph.twoEdgeRemainder_nonempty
+#print axioms UCPlanar.PeriodicGraph.shift_mem_twoEdgeRemainder_iff
+#print axioms UCPlanar.PeriodicGraph.twoEdgeRemainderShift
+#print axioms UCPlanar.PeriodicGraph.twoEdgeRemainderShift_val
+#print axioms UCPlanar.PeriodicGraph.twoEdgeRemainderShift_zero
+#print axioms UCPlanar.PeriodicGraph.twoEdgeRemainderShift_add
+#print axioms UCPlanar.PeriodicGraph.twoEdgeRemainderPos
+#print axioms UCPlanar.PeriodicGraph.twoEdgeRemainderPos_injective
+#print axioms UCPlanar.PeriodicGraph.twoEdgeRemainderPos_shift
+#print axioms UCPlanar.PeriodicGraph.twoEdgeRemainderRepresentatives
+#print axioms UCPlanar.PeriodicGraph.twoEdgeRemainder_covers
+#print axioms UCPlanar.PeriodicGraph.twoEdgeRemainder_finite_squares
+#print axioms UCPlanar.PeriodicGraph.twoEdgeReductionGraph
+#print axioms UCPlanar.PeriodicGraph.twoEdgeReductionGraph_adj_iff
+#print axioms UCPlanar.PeriodicGraph.twoEdgeReductionGraph_adj_of_adj
+#print axioms UCPlanar.PeriodicGraph.twoEdgeReductionGraph_shift_adj
+#print axioms UCPlanar.PeriodicGraph.twoEdgeReductionGraph_connected
+#print axioms UCPlanar.PeriodicGraph.exists_path_in_finiteTwoEdgeSide
+#print axioms UCPlanar.PeriodicGraph.exists_uniform_twoEdgeReductionGraph_walk
+#print axioms UCPlanar.PeriodicGraph.twoEdgeReductionGraph_locallyFinite

@@ -113,6 +113,8 @@ import UCPlanar.Support.PeriodicBridge
 import UCPlanar.Support.PeriodicTwoEdgeCut
 import UCPlanar.Support.TopoDualCut
 import UCPlanar.Support.PeriodicTwoEdgeSides
+import UCPlanar.Support.PeriodicTwoEdgeReductionConnected
+import UCPlanar.Support.PeriodicTwoEdgeReductionMetric
 import UCPlanar.Support.BandSign
 import UCPlanar.Support.BandCoarse
 import UCPlanar.Support.Poly.Basic
