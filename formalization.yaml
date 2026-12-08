@@ -19,7 +19,12 @@ project:
     Mathlib-only comparator pairs are provided.
   authors:
     - "Ahmed Bou-Rabee"
+  responsible_maintainers:
+    - "Ahmed Bou-Rabee"
   license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
 
 sources:
   - title: "Unique continuation on planar graphs"
